@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VK Vision - ML-улучшение изображений</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>VK Vision</h1>
+        <p>Улучшение изображений с помощью ИИ</p>
+      </header>
+      
+      <main>
+        <section id="upload-section" class="glass-panel">
+          <div id="drop-zone">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <h2>Перетащите изображение сюда</h2>
+            <p>Поддерживаются JPG, PNG, HEIC, BMP (до 15 Мп)</p>
+            <input type="file" id="file-input" accept="image/jpeg, image/png, image/bmp, image/heic" hidden />
+            <button id="browse-btn" class="primary-btn">Выбрать файл</button>
+          </div>
+        </section>
+
+        <section id="processing-section" class="glass-panel hidden">
+          <h2>Обработка изображения...</h2>
+          <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <p id="progress-text">Инициализация ML-модели (0%)</p>
+          <button id="cancel-btn" class="secondary-btn">Отменить задачу</button>
+        </section>
+
+        <section id="result-section" class="glass-panel hidden">
+          <h2>Готовый результат</h2>
+          <div class="comparison-container">
+            <div class="image-box">
+              <h3>Оригинал</h3>
+              <img id="original-img" src="" alt="Оригинал" />
+            </div>
+            <div class="image-box">
+              <h3>Улучшено ИИ</h3>
+              <img id="enhanced-img" src="" alt="Улучшено ИИ" />
+            </div>
+          </div>
+          <div class="actions">
+            <button id="download-btn" class="primary-btn">Скачать результат</button>
+            <button id="new-task-btn" class="secondary-btn">Обработать другое изображение</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
